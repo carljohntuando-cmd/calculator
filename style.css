@@ -1,0 +1,141 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100vh;
+    /* Math-themed chalkboard background + subtle pattern of formulas */
+    background:
+        linear-gradient(120deg, #041014 20%, #062620 60%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g font-size='28' font-family='serif' fill='%23ffffff' fill-opacity='0.06'><text x='20' y='40'>∑</text><text x='80' y='20' transform='rotate(-20 80 20)'>π</text><text x='140' y='60'>∫</text><text x='200' y='40' transform='rotate(15 200 40)'>x²</text><text x='40' y='120'>y=mx+b</text><text x='160' y='140' transform='rotate(-30 160 140)'>E=mc²</text></g></svg>") repeat,
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255,255,255,0.03),
+            rgba(255,255,255,0.03) 12px,
+            transparent 12px,
+            transparent 24px
+        );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Light mode */
+body.light {
+    /* Light paper-like math background */
+    background:
+        linear-gradient(120deg, #f8fafc 10%, #eef2ff 60%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g font-size='28' font-family='serif' fill='%23000000' fill-opacity='0.03'><text x='20' y='40'>∑</text><text x='80' y='20' transform='rotate(-20 80 20)'>π</text><text x='140' y='60'>∫</text><text x='200' y='40' transform='rotate(15 200 40)'>x²</text><text x='40' y='120'>y=mx+b</text><text x='160' y='140' transform='rotate(-30 160 140)'>E=mc²</text></g></svg>") repeat,
+        repeating-linear-gradient(
+            -45deg,
+            rgba(0,0,0,0.02),
+            rgba(0,0,0,0.02) 12px,
+            transparent 12px,
+            transparent 24px
+        );
+}
+
+.app-container {
+    width: 460px;
+    background: #020617;
+    padding: 26px;
+    border-radius: 30px;
+    box-shadow: 0 40px 80px rgba(0,0,0,.6);
+}
+
+body.light .app-container {
+    background: #ffffff;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+body.light .app-header {
+    color: #000000;
+}
+
+.app-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#themeBtn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Display */
+#output {
+    width: 100%;
+    height: 90px;
+    border-radius: 18px;
+    border: none;
+    padding: 16px;
+    font-size: 34px;
+    text-align: right;
+    background: #020617;
+    color: #ffffff;
+    margin-bottom: 22px;
+}
+
+body.light #output {
+    background: #f1f5f9;
+    color: #000000;
+}
+
+/* Button Grid */
+.pad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.pad button {
+    height: 72px;
+    border-radius: 18px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    background: #334155;
+    color: #ffffff;
+    transition: transform 0.15s ease;
+}
+
+.pad button:hover {
+    transform: scale(1.06);
+}
+
+/* Special buttons */
+.pad button[data-value="+"] {
+    background: #2563eb;
+}
+
+.pad button[data-action="equals"] {
+    background: #22c55e;
+}
+
+.pad button[data-action="clear"] {
+    background: #ef4444;
+}
+
+.pad button[data-action="delete"] {
+    background: #f59e0b;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+    .app-container {
+        width: 95%;
+    }
+}
